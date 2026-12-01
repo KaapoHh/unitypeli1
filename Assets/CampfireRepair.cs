@@ -1,85 +1,55 @@
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 
 public class CampfireRepair : MonoBehaviour
 {
-    [Header("Viittaukset")]
-    public CampfireHealth campfireHealth;
-    public Inventory inventory;
-
     [Header("Korjauksen asetukset")]
-    public int repairCost = 10;      
-    public int healAmount = 25;      
+    public int coinCost = 10;
+    public int healAmount = 25;
+    public float repairRange = 3f;
     public KeyCode repairKey = KeyCode.R;
 
-    [Header("Valinnainen UI")]
-    public Button repairButton;
-    public TMP_Text repairInfoText;
+    private CampfireHealth campfireHealth;
+    private Transform playerTransform;
 
     void Start()
     {
+        campfireHealth = GetComponent<CampfireHealth>();
         if (campfireHealth == null)
         {
-            campfireHealth = FindFirstObjectByType<CampfireHealth>();
+            campfireHealth = GetComponentInParent<CampfireHealth>();
         }
 
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
+        {
+            playerTransform = playerObj.transform;
+        }
+    }
+
+    void Update()
+    {
+        if (!Input.GetKeyDown(repairKey)) return;
+        if (campfireHealth == null || playerTransform == null) return;
+
+        float dist = Vector2.Distance(playerTransform.position, transform.position);
+        if (dist > repairRange) return;
+
+        // Vaihda tämä omaan coin-laskuriisi / inventoryysi
+        Inventory inventory = playerTransform.GetComponent<Inventory>();
         if (inventory == null)
         {
             inventory = FindFirstObjectByType<Inventory>();
         }
 
-        if (repairButton != null)
+        if (inventory != null && inventory.coins >= coinCost)
         {
-            repairButton.onClick.AddListener(TryRepairCampfire);
+            inventory.coins -= coinCost;
+            campfireHealth.Repair(healAmount);
+            Debug.Log($"Nuotio korjattiin (+{healAmount} HP). Coineja jäljellä: {inventory.coins}");
         }
-
-        UpdateRepairUI();
-    }
-
-    void Update()
-    {
-        if (repairKey != KeyCode.None && Input.GetKeyDown(repairKey))
+        else
         {
-            TryRepairCampfire();
-        }
-
-        UpdateRepairUI();
-    }
-
-    public void TryRepairCampfire()
-    {
-        if (campfireHealth == null || inventory == null)
-        {
-            Debug.LogWarning("CampfireRepair: CampfireHealth tai Inventory puuttuu!");
-            return;
-        }
-
-        if (campfireHealth.IsFullHealth())
-        {
-            Debug.Log("Nuotio on jo täydessä kunnossa!");
-            return;
-        }
-
-        if (inventory.UseWood(repairCost))
-        {
-            campfireHealth.Heal(healAmount);
-            UpdateRepairUI();
-        }
-    }
-
-    void UpdateRepairUI()
-    {
-        if (repairInfoText != null)
-        {
-            repairInfoText.text = "Korjaa (" + repairCost + ") -> +" + healAmount + " HP";
-        }
-
-        if (repairButton != null && campfireHealth != null && inventory != null)
-        {
-            bool canAfford = inventory.woodCount >= repairCost;
-            bool needsHeal = !campfireHealth.IsFullHealth();
-            repairButton.interactable = canAfford && needsHeal;
+            Debug.Log("Ei tarpeeksi coineja nuotion korjaamiseen!");
         }
     }
 }

@@ -37,6 +37,7 @@ public class WeaponSystem : MonoBehaviour
         }
 
         LogCurrentWeapon();
+      
     }
 
     void Update()
@@ -55,7 +56,7 @@ public class WeaponSystem : MonoBehaviour
 
     void HandleWeaponSwitch()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
+        if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))  
         {
             currentWeapon = WeaponSlot.BasicAttack;
             LogCurrentWeapon();

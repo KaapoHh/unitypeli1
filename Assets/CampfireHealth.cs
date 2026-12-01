@@ -39,4 +39,8 @@ public class CampfireHealth : MonoBehaviour
             healthText.text = $"HP: {currentHealth} / {maxHealth}";
         }
     }
+    public void Repair(int amount)
+    {
+        currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
+    }
 }

@@ -892,13 +892,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a5550cd7741e704e86236b54f1c8eb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampfireRepair
-  campfireHealth: {fileID: 0}
-  inventory: {fileID: 785811366}
-  repairCost: 10
+  coinCost: 10
   healAmount: 25
+  repairRange: 3
   repairKey: 114
-  repairButton: {fileID: 0}
-  repairInfoText: {fileID: 0}
 --- !u!114 &342016578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2541,7 +2538,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 5217763985695941566}
   firePoint: {fileID: 2104161186}
   pistolDamage: 25
-  bulletSpeed: 40
+  bulletSpeed: 55
   pistolCooldown: 0.25
   weaponText: {fileID: 1960501287}
 --- !u!1 &907852605
@@ -25122,6 +25119,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 176392816068444652, guid: 58f48c7262b21c044a5e885f6d407fe7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 176392816068444652, guid: 58f48c7262b21c044a5e885f6d407fe7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 176392816068444652, guid: 58f48c7262b21c044a5e885f6d407fe7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 14.14863
       objectReference: {fileID: 0}
@@ -25165,6 +25170,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bullet
       objectReference: {fileID: 0}
+    - target: {fileID: 8022687721668889836, guid: 58f48c7262b21c044a5e885f6d407fe7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4812887317775321154, guid: 74c3f8079707c4243a144fd7267f9045, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
